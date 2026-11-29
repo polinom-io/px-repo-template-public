@@ -11,6 +11,7 @@ Polinom.io rules are synced into `.ai/` and edited centrally, not here; `project
 - `.ai/project-overview.md`: before planning, scoping or explaining work in this repo.
 - `.ai/business-rules.md`: before changing domain logic, data models or validations.
 - `.ai/engineering/tech-stacks/tech-stacks.md`, then the stack files present in that folder: before writing or reviewing code.
+- `.ai/engineering/ux-ui.md`: before designing or changing screens, flows, UI copy, accessibility or analytics events.
 - `.ai/company-public.md`: before describing Polinom.io publicly.
 
 ## Commands
