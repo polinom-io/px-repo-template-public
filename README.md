@@ -19,3 +19,7 @@ Releases are managed by [release-please](https://github.com/googleapis/release-p
 2. If the repo publishes an npm package, change `release-type` from `simple` to `node`.
 3. Ask an org owner to give the new repo access to the release GitHub App and to its organization variable and secret. Without them, the `release` workflow fails.
 4. Paste the `gitignore/<stack>.gitignore` blocks for the repo's `stack-*` topics into `.gitignore`, above the secret rules, then delete the `gitignore/` folder.
+
+## AI context
+
+The shared Polinom.io AI context files in `.ai/` (`global.md`, `company-public.md`, `glossary.md`, `engineering/`) are not part of this template. A repo created from it receives them from a central sync after creation; do not copy them by hand. `.ai/project-overview.md` and `.ai/business-rules.md` belong to the repo: fill them in, the sync never overwrites them.
