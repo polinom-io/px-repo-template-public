@@ -1,4 +1,4 @@
-name: gitignore
+name: ci
 
 on:
   pull_request:
@@ -13,3 +13,12 @@ jobs:
     permissions:
       contents: read
     uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@0184c41acbe339e270a9e42d5736ea8d19b6bcde # v0.13.0
+
+  ci:
+    needs: [gitignore]
+    if: always()
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@0184c41acbe339e270a9e42d5736ea8d19b6bcde # v0.13.0
+    with:
+      results: ${{ toJSON(needs) }}
