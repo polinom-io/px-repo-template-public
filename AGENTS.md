@@ -27,7 +27,7 @@ Polinom.io rules are synced into `.ai/` and edited centrally, not here; `project
 
 ## Agent autonomy
 
-Highest autonomy level allowed in a new repo: level 2 (approved flow: a human approves each output before it is used). Raise it only once the repo has a staging environment and its gates (tests, SAST and the dependency scan) pass, and record the new level here. The levels and their limits are in `.ai/engineering/ai-agents.md`, section 6.
+Highest autonomy level allowed in a new repo: level 2 (approved flow: a human approves each output before it is used). Raise it only once the repo has a staging environment and its gates (tests, SAST and the dependency scan) pass. Declare every agent and its level in the "Agents and autonomy" table of `.ai/project-overview.md`. The levels and their limits are in `.ai/engineering/ai-agents.md`, section 6.
 
 ## Commands
 
