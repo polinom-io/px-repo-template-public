@@ -9,12 +9,12 @@ Polinom.io rules are synced into `.ai/` and edited centrally, not here; `project
 - `.ai/global.md`: always loaded; read it first if your harness has not.
 - `.ai/engineering/engineering.md`: always loaded; read it first if your harness has not.
 - `.ai/data-protection.md`: before handling personal or client data, choosing what goes into a prompt, or automating a browser.
-- `.ai/engineering/architecture.md`: before planning or changing architecture, and before running an agent above level 2.
-- `.ai/engineering/ai-agents.md`: before building, configuring or running an AI agent, choosing its autonomy level, writing a workflow that runs an agent on GitHub events, reading untrusted text (issues, comments, web pages) as an agent, or setting up the action log.
-- `.ai/engineering/ai-delegation.md`: before choosing a model tier or delegating work to a subagent.
-- `.ai/engineering/authentication.md`: before building or changing sign-in, sessions or access control.
-- `.ai/engineering/coding-standards.md`: before writing or reviewing code in any stack.
-- `.ai/engineering/testing-guidelines.md`: before writing tests or deciding what a change must verify before it merges.
+- `.ai/engineering/architecture.md`: before designing or reviewing the structure of a product, API, mobile app or AI feature (AI agents: `ai-agents.md`).
+- `.ai/engineering/ai-agents.md`: before building, configuring or running an AI agent, adding a RAG index, proposing a learning for shared context, or running an agent above level 2 (section 6, autonomy).
+- `.ai/engineering/ai-delegation.md`: before choosing a model, spawning subagents or handing work to another model or harness.
+- `.ai/engineering/authentication.md`: before building sign-in, account recovery, passwords, sessions or admin access.
+- `.ai/engineering/coding-standards.md`: before writing or reviewing code in any stack (secrets, dependencies, input and logging, design tokens, lint and format).
+- `.ai/engineering/testing-guidelines.md`: before writing tests or a PR test plan.
 - `.ai/engineering/security-baseline.md`: before touching auth, secrets, dependencies, CI permissions or personal data.
 - `.ai/project-overview.md`: before planning, scoping or explaining work in this repo.
 - `.ai/business-rules.md`: before changing domain logic, data models or validations.
