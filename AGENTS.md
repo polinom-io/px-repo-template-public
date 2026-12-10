@@ -10,6 +10,11 @@ Polinom.io rules are synced into `.ai/` and edited centrally, not here; `project
 - `.ai/engineering/engineering.md`: always loaded; read it first if your harness has not.
 - `.ai/data-protection.md`: before handling personal or client data, choosing what goes into a prompt, or automating a browser.
 - `.ai/engineering/architecture.md`: before planning or changing architecture, and before running an agent above level 2.
+- `.ai/engineering/ai-agents.md`: before building, configuring or running an AI agent, choosing its autonomy level, writing a workflow that runs an agent on GitHub events, reading untrusted text (issues, comments, web pages) as an agent, or setting up the action log.
+- `.ai/engineering/ai-delegation.md`: before choosing a model tier or delegating work to a subagent.
+- `.ai/engineering/authentication.md`: before building or changing sign-in, sessions or access control.
+- `.ai/engineering/coding-standards.md`: before writing or reviewing code in any stack.
+- `.ai/engineering/testing-guidelines.md`: before writing tests or deciding what a change must verify before it merges.
 - `.ai/engineering/security-baseline.md`: before touching auth, secrets, dependencies, CI permissions or personal data.
 - `.ai/project-overview.md`: before planning, scoping or explaining work in this repo.
 - `.ai/business-rules.md`: before changing domain logic, data models or validations.
@@ -19,6 +24,10 @@ Polinom.io rules are synced into `.ai/` and edited centrally, not here; `project
 - `.ai/brand.md`: before customer-facing text, documents or visual design.
 - `.ai/engineering/cloud-providers/aws-guidance.md`: before AWS work.
 - `.ai/company-public.md`: before describing Polinom.io publicly.
+
+## Agent autonomy
+
+Highest autonomy level allowed in a new repo: level 2 (approved flow: a human approves each output before it is used). Raise it only once the repo has a staging environment and its gates (tests, SAST and the dependency scan) pass, and record the new level here. The levels and their limits are in `.ai/engineering/ai-agents.md`, section 6.
 
 ## Commands
 
