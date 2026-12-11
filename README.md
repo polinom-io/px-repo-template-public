@@ -20,6 +20,11 @@ Releases are managed by [release-please](https://github.com/googleapis/release-p
 3. Ask an org owner to give the new repo access to the release GitHub App and to its organization variable and secret. Without them, the `release` workflow fails.
 4. Paste the `gitignore/<stack>.gitignore` blocks for the repo's `stack-*` topics into `.gitignore`, above the secret rules, then delete the `gitignore/` folder.
 5. Replace `<repo>` in the title of `ROADMAP.md` with the repo name.
+6. Enable the pre-push hook: `git config core.hooksPath .githooks`. It runs `scripts/lint.sh` when the repo has one; add that script as the single lint entry point your CI calls, with tool versions pinned to CI's.
+
+## Scripts
+
+Shell scripts run with the bash `major.minor` in `.bash-version` (5.2), the version on the `ubuntu-slim` runner that runs this repo's scripts; jobs that run them pin that runner image, never `ubuntu-latest`. Every script sources `scripts/bash-guard.sh` right after `set -euo pipefail`, which exits 2 when the running bash differs (macOS `/bin/bash` is 3.2). `scripts/check-guards.sh` checks that every script has the guard.
 
 ## AI context
 
