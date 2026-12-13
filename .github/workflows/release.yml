@@ -13,7 +13,7 @@ jobs:
     if: ${{ !github.event.repository.is_template }}
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@23ebcae36de812d74ac3768a1ab39b190968a6ed # v0.18.0
+    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
     with:
       app-client-id: ${{ vars.PX_RELEASE_PLEASE_APP_CLIENT_ID }}
     secrets:

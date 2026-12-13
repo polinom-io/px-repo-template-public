@@ -19,16 +19,17 @@ jobs:
   gitignore:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@23ebcae36de812d74ac3768a1ab39b190968a6ed # v0.18.0
+    uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
 
   numbering:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/docs-numbering.yml@23ebcae36de812d74ac3768a1ab39b190968a6ed # v0.18.0
+    uses: polinom-io/px-workflows-public/.github/workflows/docs-numbering.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
     with:
       files: |
         AGENTS.md
         README.md
+        ROADMAP.md
 
   scripts:
     runs-on: ubuntu-24.04
@@ -47,6 +48,6 @@ jobs:
     if: always()
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@23ebcae36de812d74ac3768a1ab39b190968a6ed # v0.18.0
+    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
     with:
       results: ${{ toJSON(needs) }}
