@@ -10,8 +10,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # A newer push (synchronize) to the same pull request cancels this run. Other
+  # events get a group of their own (run_id), so runs on main are never cancelled
+  # or queued, and a run on the current head is never cancelled.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+
 jobs:
   security:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@5df1db95774f1899967f0b83e7e049f43c534269 # v0.16.0
+    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@23ebcae36de812d74ac3768a1ab39b190968a6ed # v0.18.0
