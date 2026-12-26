@@ -15,4 +15,4 @@ jobs:
   pr-standard:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/pr-standard.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
+    uses: polinom-io/px-workflows-public/.github/workflows/pr-standard.yml@b2a13f783476d57039f477a5e07546851dc4755f # v0.24.0
