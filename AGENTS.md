@@ -8,7 +8,7 @@
 
 1.1.1 `.ai/global.md`: always loaded; read it first if your harness has not.
 
-1.1.2 `.ai/engineering/engineering.md`: always loaded; read it first if your harness has not.
+1.1.2 `.ai/engineering/development-workflow.md`: always loaded; read it first if your harness has not.
 
 1.1.3 `.ai/data-protection.md`: before handling personal or client data, choosing what goes into a prompt, or automating a browser.
 
