@@ -31,7 +31,7 @@ Polinom.io template for public repositories
 
 ## 4. Scripts
 
-4.1 Shell scripts run with the bash `major.minor` in `.bash-version` (5.2), the version on the `ubuntu-24.04` runner that runs this repo's scripts; jobs that run them pin a versioned runner image, never `ubuntu-latest` or `ubuntu-slim`. Every script sources `scripts/bash-guard.sh` right after `set -euo pipefail`, which exits 2 when the running bash differs (macOS `/bin/bash` is 3.2). `scripts/check-guards.sh` checks that every script has the guard.
+4.1 Shell scripts are bash and need the `major.minor` in `.bash-version` (5.3) or newer. Jobs that run them use `ubuntu-26.04`; `ubuntu-24.04` and `ubuntu-slim` have 5.2. Every script and the `pre-push` hook source `scripts/bash-guard.sh` right after `set -euo pipefail`, which exits 2 on an older bash (macOS `/bin/bash` is 3.2). `scripts/check-guards.sh` checks that every script in `scripts/` has the guard.
 
 ## 5. AI context
 
