@@ -1,21 +1,29 @@
 #!/usr/bin/env bash
-# Test: every bash script sources the repo guard right after `set -euo pipefail`.
-# Bootstrap scripts that run before the pinned bash exists are listed in EXEMPT.
+# Test: every repo shell script and git hook sources the bash guard as the first
+# command after `set -euo pipefail` (coding-standards.md 3.5.1). Scripts that run
+# before the minimum bash exists are listed in EXEMPT.
 set -euo pipefail
+# shellcheck source=scripts/require-bash.sh
 source "$(dirname "${BASH_SOURCE[0]}")/require-bash.sh"
 
 EXEMPT=()
 
-root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# New files count before `git add`; ignored ones don't.
+scripts="$(git ls-files --cached --others --exclude-standard -- '*.sh' .githooks)"
+prefix='source "$(dirname "${BASH_SOURCE[0]}")/'
 failed=0
 while IFS= read -r script; do
-  rel="${script#"$root"/}"
-  [[ "$rel" == "scripts/require-bash.sh" ]] && continue
-  if [[ ${#EXEMPT[@]} -gt 0 && " ${EXEMPT[*]} " == *" $rel "* ]]; then continue; fi
-  next="$(grep -A1 -m1 '^set -euo pipefail$' "$script" | tail -n 1 || true)"
-  if [[ "$next" != 'source "$(dirname "${BASH_SOURCE[0]}")/require-bash.sh"' ]]; then
-    echo "error: $rel does not source require-bash.sh right after 'set -euo pipefail'" >&2
+  [[ -f "$script" && "$script" != scripts/require-bash.sh ]] || continue
+  [[ " ${EXEMPT[*]} " == *" $script "* ]] && continue
+  # The first line after `set` that is neither blank nor a comment.
+  next="$(awk 'seen && !/^[[:space:]]*(#|$)/ { print; exit } /^set -euo pipefail$/ { seen = 1 }' "$script")"
+  path="${next#"$prefix"}"
+  path="${path%\"}"
+  # The line must be exactly the expected one, and its path must lead to the guard.
+  if [[ "$next" != "$prefix$path\"" || ! "$(dirname "$script")/$path" -ef scripts/require-bash.sh ]]; then
+    echo "error: $script must source scripts/require-bash.sh, relative to its own folder, right after 'set -euo pipefail'" >&2
     failed=1
   fi
-done < <(find "$root/scripts" -name '*.sh' | sort)
+done <<<"$scripts"
 exit "$failed"
