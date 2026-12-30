@@ -31,7 +31,7 @@ Polinom.io template for public repositories
 
 ## 4. Scripts
 
-4.1 Shell scripts are bash and need the `major.minor` in `.bash-version` (5.2) or newer. The CI job that runs them uses `ubuntu-24.04`, which has 5.2, so the minimum is tested. Every script and the `pre-push` hook source `scripts/require-bash.sh` right after `set -euo pipefail`, which exits 2 on an older bash (macOS `/bin/bash` is 3.2). `scripts/check-guards.sh` checks that every script in `scripts/` has the guard.
+4.1 Shell scripts are bash and need the `major.minor` in `.bash-version` (5.2) or newer. The CI job that runs them uses `ubuntu-24.04`, which has 5.2, so the minimum is tested. Every script and the `pre-push` hook source `scripts/require-bash.sh` right after `set -euo pipefail`, which exits 2 on an older bash (macOS `/bin/bash` is 3.2). `scripts/check-guards.sh` checks that every shell script in the repo and every hook in `.githooks/` has the guard.
 
 ## 5. AI context
 
