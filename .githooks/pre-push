@@ -3,6 +3,6 @@
 # CI stays the gate; skip with `git push --no-verify` only when the owner asks.
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
-source "$root/scripts/bash-guard.sh"
+source "$root/scripts/require-bash.sh"
 [ -x "$root/scripts/lint.sh" ] || exit 0
 exec "$root/scripts/lint.sh"
